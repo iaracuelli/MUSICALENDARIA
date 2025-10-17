@@ -1,0 +1,152 @@
+<!-- dashboard.html arma la estructura visual del panel de artista. -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"> <!-- Define el conjunto de caracteres -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Adaptación responsive -->
+  <title>Dashboard del Artista</title>
+  <link rel="stylesheet" href="style.css"> <!-- Hoja de estilos personalizada -->
+</head>
+<body class="bg-light">
+
+  <!-- Barra superior fija -->
+  <header class="topbar">
+    <!-- Botón hamburguesa para abrir menú lateral -->
+    <button id="abrirMenu" class="menu-toggle">☰</button>
+
+    <h2>Dashboard del Artista</h2>
+
+    <!-- Mini perfil con menú desplegable -->
+    <div class="perfil-menu">
+      <!-- Imagen mini del perfil -->
+      <img src="img/user.png" alt="Perfil" class="perfil-mini" id="miniPerfil">
+      <!-- Menú oculto que se despliega al clickear el avatar -->
+      <div class="dropdown-menu" id="menuPerfil">
+        <button id="logout">Cerrar sesión</button> <!-- Botón para salir -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú lateral reutilizable -->
+  <nav id="menuLateral" class="menu-lateral">
+    <!-- Botón para cerrar menú lateral -->
+    <button id="cerrarMenu" class="cerrar-menu">❌</button>
+    <ul>
+      <!-- Links de navegación -->
+      <li><a href="dashboard.html">Mi perfil</a></li>
+      <li><a href="cartelera.html">Cartelera</a></li>
+    </ul>
+  </nav>
+
+  <!-- Fondo oscuro cuando se abre el menú lateral -->
+  <div id="overlay" class="overlay"></div>
+
+  <!-- Contenedor principal del dashboard -->
+  <div class="dashboard-container">
+
+    <!-- Cabecera estilo Spotify (foto + datos) -->
+    <header class="artist-header">
+      <!-- Imagen grande del perfil -->
+      <img src="https://via.placeholder.com/100" alt="Foto de perfil" class="artist-photo" id="fotoPerfil">
+      <div>
+        <!-- Nombre y correo del artista, reemplazados dinámicamente -->
+        <h1 id="nombre">Nombre del Artista</h1>
+      </div>
+    </header>
+
+    <!-- Sección Perfil -->
+    <section class="dashboard-section" id="perfil">
+      <h2>Tu perfil</h2>
+
+      <!-- Vista en modo lectura -->
+      <div id="perfil-view">
+        <p id="view-bio"></p>
+        <p><a id="view-instagram" href="#" target="_blank">Instagram</a></p>
+        <p><a id="view-twitter" href="#" target="_blank">Spotify</a></p>
+        <button id="btnEditar">Editar perfil</button>
+      </div>
+
+      <!-- Formulario de edición oculto por defecto -->
+      <form id="formPerfil" style="display:none;">
+        <textarea id="bio" placeholder="Bio" ></textarea>
+        <input type="text" id="instagram" placeholder="Instagram">
+        <input type="text" id="twitter" placeholder="Twitter">
+        <input type="text" id="foto" placeholder="Tu Foto">
+        <button type="submit">Guardar cambios</button>
+        <button type="button" id="btnCancelar">Cancelar</button>
+      </form>
+    </section>
+
+    <!-- Sección Presentaciones -->
+    <section class="dashboard-section" id="presentaciones-section">
+      <h2>Tus presentaciones</h2>
+
+      <!-- Lista que se llena dinámicamente -->
+      <ul id="presentaciones"></ul>
+
+      <div id="modalEdicion" class="modal" style="display:none;">
+        <div class="modal-content">
+          <h3>Editar presentación</h3>
+          <form id="formEditarShow">
+            <input type="hidden" id="edit-id">
+            <input type="text" id="edit-titulo" placeholder="Título">
+            <input type="text" id="edit-lugar" placeholder="Lugar">
+            <input type="datetime-local" id="edit-fecha">
+            <textarea id="edit-descripcion" placeholder="Descripción"></textarea>
+            <button type="submit">Guardar</button>
+            <button type="button" id="cerrarModal">Cancelar</button>
+          </form>
+        </div>
+      </div>
+
+
+      <!-- Botón que muestra el formulario -->
+      <button id="btnAgregarShow">Agregar presentación</button>
+
+  <!-- Formulario oculto para crear/editar -->
+      <form id="formShow" style="display:none;">
+        <input type="text" id="show-titulo" placeholder="Título" required>
+        <input type="text" id="show-modalidad" placeholder="Modalidad (ej: Presencial)" required>
+        <input type="datetime-local" id="show-fecha" required>
+        <input type="text" id="show-lugar" placeholder="Lugar" required>
+        <textarea id="show-descripcion" placeholder="Descripción"></textarea>
+        <input type="text" id="show-flyer" placeholder="URL del flyer">
+        <input type="text" id="show-enlace" placeholder="Enlace de venta">
+        <button type="submit">Guardar</button>
+        <button type="button" id="btnCancelarShow">Cancelar</button>
+      </form>
+    </section>
+
+
+    <!-- Sección Música -->
+    
+    <section class="dashboard-section" id="musica">
+      <h2>Tu música</h2>
+
+      <!-- Vista en modo lectura -->
+      <div id="musica-view">
+        <p><a id="view-spotify-music" href="#" target="_blank">Spotify</a></p>
+        <p><a id="view-youtube" href="#" target="_blank">YouTube</a></p>
+        <button id="btnEditarMusica">Editar música</button>
+      </div>
+
+      <!-- Formulario de edición oculto -->
+      <form id="formMusica" style="display:none;">
+        <input type="text" id="spotify-music" placeholder="URL de Spotify">
+        <input type="text" id="youtube" placeholder="URL de YouTube">
+        <button type="submit">Guardar cambios</button>
+        <button type="button" id="btnCancelarMusica">Cancelar</button>
+      </form>
+    </section>
+
+
+    <!-- Mensajes de error o estado -->
+    <p id="mensaje"></p>
+  </div>
+
+  <!-- Scripts -->
+  <script src="scriptDashboard.js"></script> <!-- Lógica del dashboard -->
+  <script src="menu.js"></script> <!-- Lógica del menú lateral -->
+</body>
+</html>

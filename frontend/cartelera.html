@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartelera Musical - Musicalendaria</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Tu estilo personalizado -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- JavaScript -->
+  <script type="module" src="cartelera.js"></script>
+</head>
+<body class="bg-light">
+
+  <!-- Barra superior fija (SIEMPRE visible arriba) -->
+  <header class="topbar">
+    <!-- Botón hamburguesa -->
+    <button id="abrirMenu" class="menu-toggle">☰</button>
+
+    <!-- Buscador -->
+    <div class="buscador">
+      <input type="text" id="input-busqueda" placeholder="Buscar espectáculos...">
+      <button class="btn-lupa" id="btn-buscar" aria-label="Buscar">
+        <img src="img/lupa.png" alt="Buscar">
+      </button>
+    </div>
+
+
+    <!-- Botón ingresar -->
+    <button class="btn-login" onclick="window.location.href='login.html'">Ingresar</button>
+  </header>
+
+  <!-- Menú lateral oculto -->
+  <nav id="menuLateral" class="menu-lateral">
+    <button id="cerrarMenu" class="cerrar-menu">❌</button>
+    <ul>
+      <li><a href="dashboard.html">Mi perfil</a></li>
+      <li><a href="cartelera.html">Cartelera</a></li>
+    </ul>
+  </nav>
+
+  <!-- Fondo semitransparente cuando el menú está abierto -->
+  <div id="overlay" class="overlay"></div>
+
+  <!--  Encabezado de la cartelera (ahora ya no se pisa con la barra superior) -->
+  <section class="bg-dark text-white text-center py-5 mb-4">
+    <div class="container">
+      <h1 class="display-4"> Cartelera Musical</h1>
+      <p class="lead">Descubrí presentaciones y conectate con tus artistas favoritos </p>
+    </div>
+  </section>
+
+
+  <!-- Contenedor de espectáculos -->
+  <div class="container">
+    <div class="row g-4 musical-list">
+      <!-- Acá se insertan dinámicamente las tarjetas -->
+    </div>
+  </div>
+
+  <!-- Template de tarjeta de espectáculo -->
+  <template id="musical-card">
+    <div class="col-md-6 col-lg-4">
+      <div class="card h-100 shadow-sm">
+        <!-- Imagen del espectáculo -->
+        <img src="https://via.placeholder.com/400x200" class="card-img-top img-fluid" alt="Imagen del show">
+        <!-- Contenido -->
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title titulo">Nombre del show</h5>
+          <h6 class="card-subtitle mb-2 text-muted">
+            <span class="modalidad">Performer</span> • 
+            <span class="modalidad">Modalidad</span> • 
+            <span class="fecha">Fecha</span> • 
+            <span class="lugar">Lugar</span>
+          </h6>
+          <p class="card-text descripcion mt-2">Descripción breve del espectáculo.</p>
+          <div class="mt-auto text-end">
+            <a href="#" class="btn btn-primary btn-sm primary-btn btn-vermas" data-id="1">Ver más</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+    <!-- Scripts -->
+  <script src="cartelera.js" type="module"></script>
+  <script src="menu.js"></script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- Modal de detalle del espectáculo -->
+  <div id="detalleModal" class="modal-overlay">
+    <div class="modal-content">
+      <button id="cerrarModal" class="cerrar-modal">❌</button>
+      
+      <h2 id="modalTitulo"></h2>
+      <p><strong>Artista:</strong> <a id="modalArtista" href="#" target="_blank"></a></p>
+      <p><strong>Descripción:</strong> <span id="modalDescripcion"></span></p>
+      <p><strong>Fecha y Hora:</strong> <span id="modalFecha"></span></p>
+      <p><strong>Lugar:</strong> <span id="modalLugar"></span></p>
+      <p><strong>Categoría:</strong> <span id="modalCategoria"></span></p>
+      <!-- <p><strong>Precio:</strong> <span id="modalPrecio"></span></p> -->
+    
+
+      <a id="modalEntrada" href="#" target="_blank" class="btn primary-btn">Comprar entrada</a>
+    </div>
+  </div>
+
+
+</body>
+</html>
